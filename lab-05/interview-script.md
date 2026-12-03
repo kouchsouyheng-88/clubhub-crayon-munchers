@@ -15,10 +15,12 @@ Interviewer: Ung Pheareakleap · Notes: Kouch Souyheng · Time: 27 November 2026
 ## Context (5 min)
 1. Walk me through the last event your club organised.
 2. What infomation about students should be kept?
+3. how is attandance handled?
 
 ## Needs (8 min)
-3. What should happend when the registration for an event is full?
-4. What condition allows students to cancel their registration?
+4. What should happend when the registration for an event is full?
+5. What condition allows students to cancel their registration?
+6. If we only finished some parts by week14, which features must be in the demo?
 
 ## Probing (3 min)
 - "You said *quick*: how many seconds is quick?"
