@@ -10,7 +10,7 @@ Goals:
 Interviewers: 
 - Ung Pheareakleap (Product Owner)
 - Kouch Souyheng (Note Taker)
-- Sok Sopheakna (Time Keeper)
+- Yam Soksopheakna (Time Keeper)
 - Ou Pechly, Buntong Anupheap (Technical Observers)
 
 ## Opening (2 min)
