@@ -18,8 +18,11 @@ Interviewers:
 
 ## Context (5 min)
 1. Walk me through the last event your club organised.
-2. What infomation about students should be kept?
+2. What information about students should be kept?
 3. How is attandance handled?
+4. What are the most common struggles when running event?
+5. what must keep working when connection is poor?
+6. How fast and reliable should the system be when busy?
 
 ## Needs (8 min)
 3. What should happend when the registration for an event is full?
