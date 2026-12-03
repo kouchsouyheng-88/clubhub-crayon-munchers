@@ -1,0 +1,28 @@
+# Interview script · ITC Club Hub
+Version .1 · 2026-10-05 · Team: Crayon Muchners
+Client role(s): club president, organiser
+
+Goals:
+1. understanding the plans of running club events and signing up today.
+2. find out what features are expected from the clientand the rubric.
+3. Learn the quality needs and constrains around the system.
+
+Interviewer: Ung Pheareakleap · Notes: Kouch Souyheng · Time: 27 November 2026
+
+## Opening (2 min)
+- Thank you for your time to have a meeting with us today. Today's meeting will be all about how your club organizes events, reqeusts for the current work and the features that you want us to improve. Before we begin, is it okay to take notes during our conversation?
+
+## Context (5 min)
+1. Walk me through the last event your club organised.
+2. What infomation about students should be kept?
+
+## Needs (8 min)
+3. What should happend when the registration for an event is full?
+4. What condition allows students to cancel their registration?
+
+## Probing (3 min)
+- "You said *quick*: how many seconds is quick?"
+
+## Wrap-up (2 min)
+- What should we have asked but did not?
+- Summarise the top three needs; agree how to send follow-up questions
