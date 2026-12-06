@@ -26,10 +26,11 @@ Interviewers:
 4. Can one student register for other student using that student information?
 5.
 6. What should happend when the registration for an event is full?
-7. What condition allows students to cancel their registration?
-8. If we only finished some parts by week14, which features must be in the demo?
-9. what must keep working when connection is poor?
-10. Can one student register for many events at a time?
+
+8. What condition allows students to cancel their registration?
+9. If we only finished some parts by week14, which features must be in the demo?
+10. what must keep working when connection is poor?
+11. Can one student register for many events at a time?
 
 ## Probing (3 min)
 - "You said *quick*: how many seconds is quick?"
