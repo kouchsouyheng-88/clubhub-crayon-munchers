@@ -24,9 +24,9 @@ Interviewers:
 
 ## Needs (8 min)
 4. Can one student register for other student using that student information?
-5.
+5. do you want to store information of students that have registers but did not show up?
 6. What should happend when the registration for an event is full?
-
+7. how can we send reminder to students?
 8. What condition allows students to cancel their registration?
 9. If we only finished some parts by week14, which features must be in the demo?
 10. what must keep working when connection is poor?
