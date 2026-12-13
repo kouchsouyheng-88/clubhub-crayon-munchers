@@ -90,9 +90,59 @@ Given my club has not been approved,
 When I attempt to publish an event,  
 Then the system prevents publication and displays an approval message.
 
-### US-05 – 
+### US-05 – Register for an Event
 
----
+**As a** student,  
+**I want** to register for an event,  
+**so that** I can have a seat.
+
+Scenario: Successful registration
+  Given a future event has 1 free place
+  When I register with my name, student ID and email, without a phone number
+  Then my registration is "Confirmed"
+  And I receive a unique ticket ID
+
+Scenario: Past event
+  Given the event has already started
+  When I try to register
+  Then I see "Event has already started"
+
+Scenario: Already registered
+  Given I have a "Confirmed" registration for the event
+  When I register again
+  Then I see "Already registered"
+
+### US-06 - Register for another student
+
+**As a** student,  
+**I want** to register for another student,  
+**so that** my friend can join the event too.
+
+Scenario: Register a friend
+  Given an event has a free place
+  When I enter my friend's name, student ID and email
+  Then a "Confirmed" registration is created for my friend
+
+Scenario: Friend already registered
+  Given my friend is already registered
+  When I register my friend again
+  Then I see "Already registered"
+
+### US-07 – Join waiting list
+
+**As a** student,  
+**I want** to join waiting list,  
+**so that** I can get a seat when someone cancel.
+Scenario: Event is full
+  Given an event with capacity 50 has 50 confirmed registrations
+  When I register
+  Then my status is "Waiting"
+  And the confirmed count stays 50
+
+Scenario: Already waiting
+  Given I am on the waiting list
+  When I register again
+  Then I see "Already on the waiting list"  
 
 ## 2. INVEST Check
 
