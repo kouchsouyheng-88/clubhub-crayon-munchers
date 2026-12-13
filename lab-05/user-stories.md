@@ -144,6 +144,82 @@ Scenario: Already waiting
   When I register again
   Then I see "Already on the waiting list"  
 
+### US-08 – Browse Published Events
+
+**As a** Student, **I want** to browse published events from approved clubs **so that** I can decide which events to attend.
+
+- **Priority:** TBD
+- **Source:** FR-01, UC-02
+- **Size:** TBD
+
+**Scenario 1: Browse events from different clubs**
+
+```gherkin
+Given two approved clubs have each published an event
+When I list events
+Then I see both events with their names, descriptions, dates, times and locations
+```
+
+**Scenario 2: Exclude drafts**
+
+```gherkin
+Given an approved club has one published event and one event draft
+When I list events
+Then I see the published event
+And the draft is absent from the list
+```
+
+### US-09 – Check In a Student by Ticket ID
+
+**As an** Organiser, **I want** to check in a student using their ticket ID **so that** I can record their arrival at the event.
+
+- **Priority:** TBD
+- **Source:** FR-03, FR-21
+- **Size:** TBD
+
+**Scenario 1: Record an arrival**
+
+```gherkin
+Given a student has a confirmed registration and an unused ticket for this event
+When I enter that ticket ID for check-in
+Then the student's registration is marked CheckedIn
+And the event attendance count increases by one
+```
+
+**Scenario 2: Reject a ticket that has already been used**
+
+```gherkin
+Given a student has already checked in to this event
+When I enter the same ticket ID again
+Then the system tells me the student is already checked in
+And the event attendance count stays the same
+```
+
+### US-10 – View Monthly Attendance Totals by Club
+
+**As an** Administrator, **I want** to view monthly attendance totals by club **so that** I can report participation across clubs.
+
+- **Priority:** TBD
+- **Source:** FR-23, Lab-04 iteration plan
+- **Size:** TBD
+
+**Scenario 1: Group attendance by club and month**
+
+```gherkin
+Given one club recorded 8 check-ins in December and 3 in November
+And another club recorded 5 check-ins in December
+When I request the December report
+Then the report shows a total of 8 for the first club and 5 for the second club
+```
+
+**Scenario 2: Count only recorded attendance**
+
+```gherkin
+Given a club's December event has 4 checked-in registrations and 2 confirmed registrations without check-in
+When I request the December report
+Then the event contributes 4 to that club's attendance total
+```
+
 ## 2. INVEST Check
 
 The following three user stories are evaluated using the six INVEST criteria.
