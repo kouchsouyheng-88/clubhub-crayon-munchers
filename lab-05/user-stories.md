@@ -271,6 +271,136 @@ Then the system tells me the cancellation deadline has passed
 And my registration and the available seat count stay the same
 ```
 
+### US-12 – Approve or Reject an Event
+
+**As an** Administrator,  
+**I want** to approve or reject events submitted by clubs,  
+**so that** only reviewed events can be published and opened for registration.
+
+- **Priority:** TBD
+- **Source:** conflicts.md (club and event approval), US-04
+- **Size:** TBD
+
+**Scenario 1: Approve an event**
+
+```gherkin
+Given an event from an approved club is awaiting administrator approval
+When I approve the event
+Then the system changes its status to approved
+And the Club Leader can publish it
+```
+
+**Scenario 2: Reject an event**
+
+```gherkin
+Given an event from an approved club is awaiting administrator approval
+When I reject the event and provide a reason
+Then the system changes its status to rejected and records the reason
+And the event stays unpublished
+```
+
+**Scenario 3: Reject an event without a reason**
+
+```gherkin
+Given an event is awaiting administrator approval
+When I reject the event without providing a reason
+Then the system keeps the event awaiting approval
+And I see that a reason is required
+```
+
+### US-13 – Submit an Event for Approval
+
+**As a** Club Leader,  
+**I want** to submit a draft event for administrator approval,  
+**so that** it can be reviewed and then published.
+
+- **Priority:** TBD
+- **Source:** US-03, US-04
+- **Size:** TBD
+
+**Scenario 1: Submit a draft event**
+
+```gherkin
+Given my club is approved and I have a draft event
+When I submit the event for approval
+Then the system changes its status to awaiting approval
+And the event stays hidden from students
+```
+
+**Scenario 2: Submit an event that was already submitted**
+
+```gherkin
+Given my event is already awaiting administrator approval
+When I submit it for approval again
+Then the system tells me the event is already awaiting approval
+And no second review request is created
+```
+
+### US-14 – Receive a Seat from the Waiting List
+
+**As a** Student on the waiting list,  
+**I want** to be confirmed automatically when a seat becomes available,  
+**so that** I can attend a full event without checking for free places myself.
+
+- **Priority:** TBD
+- **Source:** US-07, US-11
+- **Size:** TBD
+
+**Scenario 1: Promote the first waiting student**
+
+```gherkin
+Given an event with capacity 50 has 50 confirmed registrations
+And two students are waiting, one who joined before the other
+When a confirmed student cancels
+Then the student who joined the waiting list first becomes "Confirmed" and receives a unique ticket ID
+And the other student stays "Waiting"
+And the confirmed count is 50
+```
+
+**Scenario 2: Nobody is waiting**
+
+```gherkin
+Given an event with capacity 50 has 50 confirmed registrations and an empty waiting list
+When a confirmed student cancels
+Then the confirmed count becomes 49
+And one seat becomes available
+```
+
+### US-15 – View the Approval Status of My Event
+
+**As a** Club Leader,  
+**I want** to see whether my event is awaiting approval, approved or rejected, and why,  
+**so that** I know whether I can publish it or need to change it.
+
+- **Priority:** TBD
+- **Source:** US-12, US-13, conflicts.md (club and event approval)
+- **Size:** TBD
+
+**Scenario 1: See an event awaiting approval**
+
+```gherkin
+Given I have submitted an event for approval and no decision has been made
+When I open the event
+Then I see the status "Awaiting approval"
+```
+
+**Scenario 2: See an approved event**
+
+```gherkin
+Given an administrator has approved my club's event
+When I open the event
+Then I see the status "Approved"
+```
+
+**Scenario 3: See a rejected event with the reason**
+
+```gherkin
+Given an administrator has rejected my club's event and gave a reason
+When I open the event
+Then I see the status "Rejected"
+And I see the reason the administrator gave
+```
+
 ## 2. INVEST Check
 
 The following three user stories are evaluated using the six INVEST criteria.
