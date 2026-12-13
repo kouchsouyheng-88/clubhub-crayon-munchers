@@ -75,20 +75,32 @@ Then the system does not save the event and identifies the invalid fields.
 **so that** students can view and register for it.
 
 - **Priority:** TBD
-- **Source:** FR-08, Project Brief
+- **Source:** FR-17, FR-20, C3
 - **Size:** TBD
 
-**Scenario 1: Publish an event from an approved club**
+**Scenario 1: Publish an approved event from an approved club**
 
-Given my club is approved and the event information is valid,  
-When I publish the event,  
-Then the event becomes visible to students.
+```gherkin
+Given my club is approved and an administrator has approved its event
+When I publish the event
+Then the event becomes visible to students
+```
 
 **Scenario 2: Attempt to publish an event from an unapproved club**
 
-Given my club has not been approved,  
-When I attempt to publish an event,  
-Then the system prevents publication and displays an approval message.
+```gherkin
+Given my club has not been approved
+When I attempt to publish an event
+Then the event stays unpublished and I see that club approval is required
+```
+
+**Scenario 3: Attempt to publish an event awaiting approval**
+
+```gherkin
+Given my club is approved and its event is awaiting administrator approval
+When I attempt to publish the event
+Then the event stays unpublished and I see that event approval is required
+```
 
 ### US-05 – Register for an Event
 
@@ -96,8 +108,12 @@ Then the system prevents publication and displays an approval message.
 **I want** to register for an event,  
 **so that** I can have a seat.
 
+- **Priority:** TBD
+- **Source:** FR-02, FR-03, FR-09, FR-14, FR-15, FR-25, C1, C3
+- **Size:** TBD
+
 Scenario: Successful registration
-  Given a future event has 1 free place
+  Given a published, approved future event has 1 free place
   When I register with my name, student ID and email, without a phone number
   Then my registration is "Confirmed"
   And I receive a unique ticket ID
@@ -111,6 +127,15 @@ Scenario: Already registered
   Given I have a "Confirmed" registration for the event
   When I register again
   Then I see "Already registered"
+
+**Scenario 4: Reject registration before event approval**
+
+```gherkin
+Given a future event has a free place and is awaiting administrator approval
+When I attempt to register for that event
+Then the system rejects the request because the event is unapproved
+And no registration or ticket ID is created
+```
 
 ### US-06 - Register for another student
 
@@ -218,6 +243,32 @@ Then the report shows a total of 8 for the first club and 5 for the second club
 Given a club's December event has 4 checked-in registrations and 2 confirmed registrations without check-in
 When I request the December report
 Then the event contributes 4 to that club's attendance total
+```
+
+### US-11 – Cancel a Registration
+
+**As a** Student, **I want** to cancel my registration with a reason before the cutoff **so that** another student can use my seat.
+
+- **Priority:** TBD
+- **Source:** FR-07, FR-16, C2, Lab-04 V-model trace
+- **Size:** TBD
+
+**Scenario 1: Cancel at the 24-hour cutoff**
+
+```gherkin
+Given I have a confirmed registration and the event starts in exactly 24 hours
+When I submit a cancellation with a reason
+Then the registration is marked Cancelled
+And one seat becomes available
+```
+
+**Scenario 2: Reject a cancellation after the cutoff**
+
+```gherkin
+Given I have a confirmed registration and the event starts in 23 hours and 59 minutes
+When I submit a cancellation with a reason
+Then the system tells me the cancellation deadline has passed
+And my registration and the available seat count stay the same
 ```
 
 ## 2. INVEST Check

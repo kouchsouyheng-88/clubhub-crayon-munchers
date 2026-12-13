@@ -1,0 +1,52 @@
+req_id,source,story_ids,design_element,test_name,status
+FR-01,UR-01,US-08,TBD (Lab-06),EventCatalog_ListsPublishedEventsFromApprovedClubs,planned
+FR-02,UR-02,US-05,TBD (Lab-06),RegistrationService_CollectsRequiredStudentDetails,planned
+FR-03,UR-03,US-05,TBD (Lab-06),RegistrationService_GeneratesUniqueTicketIds,planned
+FR-04,UR-05,US-06,TBD (Lab-06),RegistrationService_RegistersAnotherStudent,planned
+FR-05,UR-06,US-07,TBD (Lab-06),WaitingListService_OffersPlaceWhenEventIsFull,planned
+FR-06,UR-07 / C1,,TBD (Lab-06),ReminderService_UsesConsentedChannel,gap
+FR-07,UR-08 / C2,US-11,TBD (Lab-06),CancellationService_AcceptsCancellationExactlyTwentyFourHoursBeforeStart,planned
+FR-08,UR-09,US-03,TBD (Lab-06),EventService_SavesDraftForClubLeader,planned
+FR-09,UR-10 / C3,US-05,TBD (Lab-06),RegistrationService_RejectsUnapprovedEvent,planned
+FR-10,UR-12,,TBD (Lab-06),OfflineRegistrationQueue_SavesRequestAsPending,gap
+FR-12,UR-14,,TBD (Lab-06),,gap
+FR-13,UR-06 / Lab-01,US-07,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
+FR-14,Lab-01 / UC-02,US-05 US-06,TBD (Lab-06),RegistrationService_RejectsDuplicateForSameStudentAndEvent,planned
+FR-15,Lab-01 / UC-02,US-05,TBD (Lab-06),RegistrationService_RejectsWhenEventHasStarted,planned
+FR-16,UR-08 / C2,US-11,TBD (Lab-06),CancellationService_RejectsCancellationAfterCutoff,planned
+FR-17,Lab-01,US-04,TBD (Lab-06),EventService_BlocksPublicationByUnapprovedClub,planned
+FR-18,Project brief / US-01,US-01,TBD (Lab-06),ClubApplicationService_SavesPendingApplication,planned
+FR-19,Project brief / US-02,US-02,TBD (Lab-06),ClubApplicationService_RecordsApproval,planned
+FR-20,Lab-01 / C3,US-04,TBD (Lab-06),EventService_PublishesOnlyWhenClubAndEventAreApproved,planned
+FR-21,UR-03 / Lab-01,US-09,TBD (Lab-06),CheckInService_RecordsArrivalByTicketId,planned
+FR-22,Lab-01,,TBD (Lab-06),AttendanceReport_ShowsAttendanceForRequestedEvent,gap
+FR-23,Lab-01,US-10,TBD (Lab-06),AttendanceReport_GroupsMonthlyCheckInsByClub,planned
+FR-24,C3 / Interview Q9,,TBD (Lab-06),EventReviewService_RecordsAdministratorApproval,gap
+FR-25,UR-02 / C1,US-05,TBD (Lab-06),RegistrationService_AcceptsWithoutPhoneNumber,planned
+FR-26,UR-13,,TBD (Lab-06),OfflineRegistrationSync_SynchronizesPendingRequestsAfterReconnection,gap
+FR-27,Project brief / US-02,US-02,TBD (Lab-06),ClubApplicationService_RecordsRejectionReason,planned
+FR-28,C3,,TBD (Lab-06),EventReviewService_RecordsAdministratorRejection,gap
+NFR-01,UR-04 / Lab-02 QAS-02,US-09,TBD (Lab-06),CheckInPerformance_MeetsLatencyAndThroughputAtPeakLoad,planned
+NFR-02,UR-01 / Lab-02 QAS-01,,TBD (Lab-06),,gap
+NFR-03,UR-01 / Lab-02 QAS-03,,TBD (Lab-06),,gap
+NFR-04,UR-03 / Lab-02 QAS-04,,TBD (Lab-06),AttendanceAccess_RejectsAndLogsUnauthorizedChange,gap
+NFR-05,UR-11 / Lab-02 QAS-06,,TBD (Lab-06),,gap
+NFR-06,Lab-03 data inventory,,TBD (Lab-06),StudentIdentity_RestrictsUseToAccountAndRegistration,gap
+NFR-07,Lab-03 data inventory,,TBD (Lab-06),StudentDataAccess_HidesEmailFromUnrelatedStaff,gap
+NFR-08,Lab-03 data inventory,US-05,TBD (Lab-06),RegistrationService_AcceptsWithoutPhoneNumber,planned
+NFR-09,Lab-03 consent,,TBD (Lab-06),ReminderService_SendsEmailOnlyWithConsent,gap
+NFR-10,Lab-03 data inventory,,TBD (Lab-06),StudentDataAccess_RestrictsMembershipAndAttendance,gap
+NFR-11,Lab-03 retention rules,,TBD (Lab-06),RetentionService_DeletesStudentIdWithinThirtyDays,gap
+NFR-12,Lab-03 retention rules,,TBD (Lab-06),RetentionService_DeletesStudentNameWithinThirtyDays,gap
+NFR-13,Lab-03 retention rules,,TBD (Lab-06),RetentionService_DeletesEmailWithinThirtyDays,gap
+NFR-14,Lab-03 retention rules,,TBD (Lab-06),RetentionService_DeletesPhoneAtEarlierDeadline,gap
+NFR-15,Lab-03 retention rules,,TBD (Lab-06),RetentionService_DeletesMembershipWhenStudentLeavesOrClubCloses,gap
+NFR-16,Lab-03 retention rules,,TBD (Lab-06),RetentionService_AggregatesAttendanceAfterTwelveMonths,gap
+NFR-17,SRS 3.7,,TBD (Lab-06),,gap
+NFR-18,SRS 3.7,,TBD (Lab-06),,gap
+NFR-19,SRS 3.7 / UR-11 / Lab-02 ADR,,TBD (Lab-06),,gap
+NFR-20,Lab-03 data inventory,,TBD (Lab-06),StudentDataAccess_HidesIdentityFromUnrelatedStaff,gap
+NFR-21,Lab-03 data inventory,,TBD (Lab-06),StudentContact_RestrictsEmailUseToAllowedMessages,gap
+NFR-22,Lab-03 consent,,TBD (Lab-06),ReminderService_RequiresPhoneAndConsentForSms,gap
+NFR-23,Lab-03 consent,,TBD (Lab-06),ReminderService_StopsAlertsAfterWithdrawal,gap
+NFR-24,Lab-03 data inventory,,TBD (Lab-06),StudentDataAccess_DeniesSponsorAccess,gap
