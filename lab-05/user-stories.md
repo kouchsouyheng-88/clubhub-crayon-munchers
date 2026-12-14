@@ -8,9 +8,9 @@
 **I want** to submit a club application,  
 **so that** my club can be registered in ITC Club Hub.
 
-- **Priority:** TBD
+- **Priority:** Should
 - **Source:** Project Brief
-- **Size:** TBD
+- **Size:** 3
 
 **Scenario 1: Submit a complete application**
 
@@ -34,9 +34,9 @@ Then the system rejects the submission and identifies the missing information.
 **I want** to approve or reject club applications,  
 **so that** only approved clubs can publish events.
 
-- **Priority:** TBD
+- **Priority:** Should
 - **Source:** Project Brief
-- **Size:** TBD
+- **Size:** 3
 
 **Scenario 1: Approve a club application**
 
@@ -60,9 +60,9 @@ Then the system changes its status to rejected and records the reason.
 **I want** to create an event,  
 **so that** students can learn about activities organized by my club.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** FR-08
-- **Size:** TBD
+- **Size:** 5
 
 **Scenario 1: Create an event with valid information**
 
@@ -86,9 +86,9 @@ Then the system does not save the event and identifies the invalid fields.
 **I want** to publish an event created by my club,  
 **so that** students can view and register for it.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** FR-17, FR-20, C3
-- **Size:** TBD
+- **Size:** 3
 
 **Scenario 1: Publish an approved event from an approved club**
 
@@ -120,9 +120,9 @@ Then the event stays unpublished and I see that event approval is required
 **I want** to register for an event,  
 **so that** I can have a seat.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** FR-02, FR-03, FR-09, FR-14, FR-15, FR-25, C1, C3
-- **Size:** TBD
+- **Size:** 5
 
 **Scenario 1: Successful registration**
 
@@ -164,6 +164,10 @@ And no registration or ticket ID is created
 **I want** to register for another student,  
 **so that** my friend can join the event too.
 
+- **Priority:** Could
+- **Source:** FR-04, UR-05
+- **Size:** 3
+
 Scenario: Register a friend
 
 ```gherkin
@@ -185,6 +189,11 @@ Scenario: Friend already registered
 **As a** student,  
 **I want** to join waiting list,  
 **so that** I can get a seat when someone cancel.
+
+- **Priority:** Could
+- **Source:** FR-05, FR-13, UR-06
+- **Size:** 5
+
 Scenario: Event is full
 
 ```gherkin
@@ -206,9 +215,9 @@ Scenario: Already waiting
 
 **As a** Student, **I want** to browse published events from approved clubs **so that** I can decide which events to attend.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** FR-01, UC-02
-- **Size:** TBD
+- **Size:** 3
 
 **Scenario 1: Browse events from different clubs**
 
@@ -231,9 +240,9 @@ And the draft is absent from the list
 
 **As an** Organiser, **I want** to check in a student using their ticket ID **so that** I can record their arrival at the event.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** FR-03, FR-21
-- **Size:** TBD
+- **Size:** 5
 
 **Scenario 1: Record an arrival**
 
@@ -257,9 +266,9 @@ And the event attendance count stays the same
 
 **As an** Administrator, **I want** to view monthly attendance totals by club **so that** I can report participation across clubs.
 
-- **Priority:** TBD
+- **Priority:** Should
 - **Source:** FR-23, Lab-04 iteration plan
-- **Size:** TBD
+- **Size:** 3
 
 **Scenario 1: Group attendance by club and month**
 
@@ -282,9 +291,9 @@ Then the event contributes 4 to that club's attendance total
 
 **As a** Student, **I want** to cancel my registration with a reason before the cutoff **so that** another student can use my seat.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** FR-07, FR-16, C2, Lab-04 V-model trace
-- **Size:** TBD
+- **Size:** 3
 
 **Scenario 1: Cancel at the 24-hour cutoff**
 
@@ -310,9 +319,9 @@ And my registration and the available seat count stay the same
 **I want** to approve or reject events submitted by clubs,  
 **so that** only reviewed events can be published and opened for registration.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** conflicts.md (club and event approval), US-04
-- **Size:** TBD
+- **Size:** 5
 
 **Scenario 1: Approve an event**
 
@@ -347,9 +356,9 @@ And I see that a reason is required
 **I want** to submit a draft event for administrator approval,  
 **so that** it can be reviewed and then published.
 
-- **Priority:** TBD
+- **Priority:** Must
 - **Source:** US-03, US-04
-- **Size:** TBD
+- **Size:** 3
 
 **Scenario 1: Submit a draft event**
 
@@ -375,9 +384,9 @@ And no second review request is created
 **I want** to be confirmed automatically when a seat becomes available,  
 **so that** I can attend a full event without checking for free places myself.
 
-- **Priority:** TBD
+- **Priority:** Could
 - **Source:** US-07, US-11
-- **Size:** TBD
+- **Size:** 5
 
 **Scenario 1: Promote the first waiting student**
 
@@ -405,9 +414,9 @@ And one seat becomes available
 **I want** to see whether my event is awaiting approval, approved or rejected, and why,  
 **so that** I know whether I can publish it or need to change it.
 
-- **Priority:** TBD
+- **Priority:** Could
 - **Source:** US-12, US-13, conflicts.md (club and event approval)
-- **Size:** TBD
+- **Size:** 2
 
 **Scenario 1: See an event awaiting approval**
 
