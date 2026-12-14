@@ -14,15 +14,19 @@
 
 **Scenario 1: Submit a complete application**
 
+```gherkin
 Given I am a Club Leader,  
 When I submit an application with all required information,  
 Then the system saves the application with a pending status.
+```
 
 **Scenario 2: Submit an incomplete application**
 
+```gherkin
 Given I am a Club Leader,  
 When I submit an application with missing required information,  
 Then the system rejects the submission and identifies the missing information.
+```
 
 ### US-02 – Review Club Applications
 
@@ -36,15 +40,19 @@ Then the system rejects the submission and identifies the missing information.
 
 **Scenario 1: Approve a club application**
 
+```gherkin
 Given a club application is pending,  
 When I approve the application,  
 Then the system changes its status to approved.
+```
 
 **Scenario 2: Reject a club application**
 
+```gherkin
 Given a club application is pending,  
 When I reject the application and provide a reason,  
 Then the system changes its status to rejected and records the reason.
+```
 
 ### US-03 – Create an Event
 
@@ -58,15 +66,19 @@ Then the system changes its status to rejected and records the reason.
 
 **Scenario 1: Create an event with valid information**
 
+```gherkin
 Given I belong to an approved club,  
 When I enter the event name, description, date, time, location, and capacity,  
 Then the system saves the event as a draft.
+```
 
 **Scenario 2: Create an event with invalid information**
 
+```gherkin
 Given I am creating an event,  
 When I enter missing or invalid required information,  
 Then the system does not save the event and identifies the invalid fields.
+```
 
 ### US-04 – Publish an Event
 
@@ -112,21 +124,30 @@ Then the event stays unpublished and I see that event approval is required
 - **Source:** FR-02, FR-03, FR-09, FR-14, FR-15, FR-25, C1, C3
 - **Size:** TBD
 
-Scenario: Successful registration
+**Scenario 1: Successful registration**
+
+```gherkin
   Given a published, approved future event has 1 free place
   When I register with my name, student ID and email, without a phone number
   Then my registration is "Confirmed"
   And I receive a unique ticket ID
+  ```
 
-Scenario: Past event
+**Scenario 2: Past event**
+
+```gherkin
   Given the event has already started
   When I try to register
   Then I see "Event has already started"
+  ```
 
-Scenario: Already registered
+**Scenario 3: Already registered**
+
+```gherkin
   Given I have a "Confirmed" registration for the event
   When I register again
   Then I see "Already registered"
+  ```
 
 **Scenario 4: Reject registration before event approval**
 
@@ -144,14 +165,20 @@ And no registration or ticket ID is created
 **so that** my friend can join the event too.
 
 Scenario: Register a friend
+
+```gherkin
   Given an event has a free place
   When I enter my friend's name, student ID and email
   Then a "Confirmed" registration is created for my friend
+  ```
 
 Scenario: Friend already registered
+
+```gherkin
   Given my friend is already registered
   When I register my friend again
   Then I see "Already registered"
+  ```
 
 ### US-07 – Join waiting list
 
@@ -159,15 +186,21 @@ Scenario: Friend already registered
 **I want** to join waiting list,  
 **so that** I can get a seat when someone cancel.
 Scenario: Event is full
+
+```gherkin
   Given an event with capacity 50 has 50 confirmed registrations
   When I register
   Then my status is "Waiting"
   And the confirmed count stays 50
+  ```
 
 Scenario: Already waiting
+
+```gherkin
   Given I am on the waiting list
   When I register again
   Then I see "Already on the waiting list"  
+  ```
 
 ### US-08 – Browse Published Events
 
