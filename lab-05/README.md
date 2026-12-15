@@ -1,24 +1,31 @@
 # Lab-05 · Requirement Engineering
 
-Version 0.1 draft · 2026-12-14 · Team Crayon Munchers
+Version 1.1 · 2026-12-15 · Team Crayon Munchers
 
 ## Files
 
 | File | Content |
 |------|---------|
-| `README.md` | Lab inventory, source versions, proposed sprint plan, traceability gaps and change log. |
-| `RAW-NEEDS.csv` | Raw needs recorded during elicitation. |
-| `backlog.csv` | Proposed priorities, points, value, sprints and requirement links for all 11 stories. |
-| `conflicts.md` | Decisions on optional phone numbers, cancellation and event approval. |
-| `interview-notes.md` | Stakeholder interview responses. |
-| `interview-script.md` | Questions used for the stakeholder interview. |
-| `requirements.md` | Classified user and system requirements. |
-| `srs.md` | Draft release specification and verification methods. |
-| `traceability.csv` | Links from requirements to stories and future GoogleTest cases. |
-| `use-case-register.md` | Registration use case with success and alternative flows. |
-| `user-stories.md` | User stories, acceptance scenarios and INVEST checks. |
+| `README.md` | This inventory: files, reused inputs, backlog, quadrant chart, traceability gaps and change log. |
+| `interview-script.md` | Goals, the five interview sections and the open questions for the 20-minute client interview. |
+| `interview-notes.md` | Date, interviewer and note-taker, and the client's words per question with quantified adjectives. |
+| `RAW-NEEDS.csv` | Raw needs from the interview (N-02 to N-14) with stakeholder, source question, type guess and notes. |
+| `requirements.md` | User requirements UR-01 to UR-14 and the draft functional and non-functional system requirements. |
+| `conflicts.md` | Decisions C1 (phone number), C2 (cancellation cutoff) and C3 (event approval). |
+| `user-stories.md` | 15 user stories US-01 to US-15 with Gherkin scenarios and three INVEST checks. |
+| `use-case-register.md` | UC-02 Register for an event: main flow, three alternative flows and a Mermaid flowchart. |
+| `srs.md` | Software Requirements Specification: baseline v1.0, updated to v1.1 by CR-001. |
+| `srs-review.md` | Review of the partner team's SRS with 13 findings and the quality checklist. |
+| `backlog.csv` | All 15 stories with MoSCoW, points, value, sprint, FR ids and the GitHub issue column. |
+| `traceability.csv` | One row per FR and NFR in `srs.md`, with story ids and planned GoogleTest names. |
+| `prototype/index.html` | Clickable HTML prototype of the registration flow, v1.1, eight screens. |
+| `prototype-validation.md` | Three tasks, think-aloud notes from two external users and the findings table. |
+| `change-requests/CR-001.md` | Approved change request: show the cancellation deadline (FR-29). |
 
 ## Inputs reused
+
+The commit is the last commit that changed the file, from
+`git log -1 --format=%h -- <file>`.
 
 | Input | File | Version, tag or commit |
 |-------|------|------------------------|
@@ -35,15 +42,36 @@ Version 0.1 draft · 2026-12-14 · Team Crayon Munchers
 
 ## Backlog
 
-The points, value and MoSCoW categories are proposals for discussion. The whole team confirms points through planning poker. The Product Owner confirms priorities and value with the client. Issue numbers are pending the agreed Must list.
+All 15 stories are estimated with planning poker (1, 2, 3, 5, 8, 13) and prioritised with the
+client. The client owns MoSCoW and value; the team owns the points. No story is above 8 points;
+the largest estimate is 5 points.
 
-**Proposed Must share** = 24 SP / (24 Must + 9 Should + 8 Could) SP = **58.5%** (limit **60%**). The largest proposed estimate is 5 SP. Recalculate after the sessions and split any story above 8 SP.
+**Must share** = 34 SP / (34 Must + 9 Should + 15 Could) = **34 / 58 = 58.6%** (59% rounded),
+within the **60%** limit. Before CR-001 the share was 32 / 56 = 57.1%. No renegotiation is
+needed.
 
-Proposed Sprint 1 sequence is **US-08 Browse → US-05 Register → US-11 Cancel**. Browsing is the lower effort entry point. Registration comes before cancellation because cancellation needs an existing registration. Sprint 1 can use the predefined club and event data in the iteration plan. Sprint 2 publication depends on club and event approval, and the event review workflow still needs a story.
+**Sprint 1** (weeks 9-10): US-08 Browse → US-05 Register → US-11 Cancel = **13 SP**. Browsing is
+the low-effort entry point, and cancellation follows registration because it needs an existing
+registration. The sprint starts from the predefined club and event data in the iteration plan.
 
-### Must and Should stories · value vs effort
+**Sprint 2** (weeks 11-12): US-03 Create, US-04 Publish, US-09 Check-in, US-12 Approve/reject
+event and US-13 Submit for approval = **21 SP**. This is above the ~15 SP planning target in
+`lab-04/iteration-plan.md`; at sprint planning the team will split US-12 into approval and
+rejection and look for a smaller check-in path. The Must scope is not reduced without the client.
 
-The x coordinate is points divided by the largest story estimate (5 SP). The y coordinate is value divided by 5. Stories with identical coordinates share a label.
+Club application and review (US-01, US-02), the monthly report (US-10) and the Could stories
+remain unscheduled candidates for Sprint 2 if capacity allows. The event review workflow now
+has a story (US-12), which closes the gap noted in the previous draft.
+
+## Quadrant chart
+
+The x coordinate is points divided by the largest estimate (5 SP). The y coordinate is value
+divided by 5. The chart contains the Must and Should stories only; stories with identical
+coordinates share one label.
+
+The previous chart used `[1.0, 1.0]`. Mermaid's quadrant parser rejects a decimal `1.0` as a
+coordinate, so the diagram did not render. The corrected chart uses `1` for the top and right
+edges, and it plots US-12 and US-13, which were missing from the backlog.
 
 ```mermaid
 quadrantChart
@@ -54,32 +82,51 @@ quadrantChart
     quadrant-2 Do first
     quadrant-3 Fill in later
     quadrant-4 Defer
-    US-05: [1.0, 1.0]
-    US-08 and US-11: [0.6, 1.0]
-    US-03 and US-09: [1.0, 0.8]
-    US-02 and US-04: [0.6, 0.8]
-    US-01 and US-10: [0.6, 0.6]
+    US-05 + US-08: [1, 1]
+    US-03 + US-09 + US-12: [1, 0.8]
+    US-11: [0.6, 1]
+    US-02 + US-04: [0.6, 0.8]
+    US-01 + US-10 + US-13: [0.6, 0.6]
 ```
+
+US-11 is the quick win in "Do first". US-05 and US-08 are high value but need the most effort,
+so they are planned carefully in Sprint 1. US-01, US-10 and US-13 are low value and can wait.
 
 ## Traceability gaps
 
-The matrix includes all 19 NFRs defined in `srs.md`, plus the 27 FRs and five additional NFRs from `requirements.md`. The SRS functions section has no FR entries at this revision. A `gap` row is missing a story, a planned test name, or both. GoogleTest names describe future cases.
+The matrix has **52 rows**: 28 FRs (FR-11 is retired and not reused) and 24 NFRs from `srs.md`.
+A `gap` row lacks a story, a planned GoogleTest name, or both. CR-001 added FR-29 and closed the
+FR-24/FR-28 gap with US-12 and US-15. The remaining gaps are:
 
 | Requirement IDs | Gap |
 |-----------------|-----|
 | FR-06 | No story for consent-based reminders. |
-| FR-10, FR-26 | Offline registration and synchronization have no stories in the current backlog. |
-| FR-12 | The one active event rule is unconfirmed and has no story or test. |
+| FR-10, FR-26 | Offline registration and synchronization are deferred; no stories in the backlog. |
+| FR-12 | The one-active-event rule is unconfirmed and has no story or test. |
 | FR-22 | No story for viewing attendance for an individual event. |
-| FR-24, FR-28 | US-04 tests the publication gate. The administrator's event approval and rejection actions need a story. |
-| NFR-02, NFR-03, NFR-05 | Server availability, tap count and browser compatibility need a scope decision for the CLI release. No stories or tests are linked. |
+| NFR-02, NFR-03, NFR-05 | Server availability, tap count and browser compatibility need a scope decision for the CLI release; no stories or tests. |
 | NFR-04 | No story for rejecting and logging unauthorized attendance changes. |
-| NFR-06, NFR-07, NFR-09, NFR-10, NFR-20–NFR-24 | No stories cover the full privacy, access or consent behavior required by these IDs. |
+| NFR-06, NFR-07, NFR-09, NFR-10, NFR-20–NFR-24 | No stories cover the full privacy, access or consent behaviour required by these ids. |
 | NFR-11–NFR-16 | No stories for retention and deletion. |
-| NFR-17–NFR-19 | The SRS specifies inspections for build, storage and CLI constraints. These rows lack stories and GoogleTest names. |
+| NFR-17–NFR-19 | The SRS specifies inspections for build, storage and CLI constraints; these rows have no stories and no GoogleTest names. |
 
 ## Change log
 
 | Date | Version | What changed | Who |
 |------|---------|--------------|-----|
-| 2026-12-14 | 0.1 draft | Aligned publication and registration with C3, added the C2 cancellation story, and drafted the backlog and traceability matrix. | Codex for Team Crayon Munchers |
+| 2026-12-3 | 1.0 | Task 1: Started on the interview script, raw needs, and interview notes | Kouch Souyheng |
+| 2026-12-3 | 1.0 | Task 2: Requirements.md added | Yam Soksopheakna |
+| 2026-12-7 | 1.0 | Task 1: Completed the interview script, raw needs, and interview notes | Kouch Souyheng |
+| 2026-12-10 | 1.0 | Task 3: User Stories file added | Ou Pechly |
+| 2026-12-10 | 1.0 | Task 3: Contributed to user stories | Yam Soksopheakna |
+| 2026-12-10 | 1.0 | Task 3: Contributed to user stories | Kouch Souyheng |
+| 2026-12-11 | 1.0 | Task 3: Completed use-case-register | Yam Soksopheakna |
+| 2026-12-11 | 1.0 | Task 2: Completed conflicts.md | Ung Phearakelap |
+| 2026-12-11 | 1.0 | Task 2: Contributed to user-stories | Ung Phearakelap |
+| 2026-12-11 | 1.0 | Task 2: Contributed to user-stories | Buntong Anupheap |
+| 2026-12-12 | 1.0 | Task 4: Srs.md completed | Ou Pechly |
+| 2026-12-12 | 1.0 | Task 4: Srs-review.md completed | Kouch Souyheng |
+| 2026-12-15 | 1.0 | Task 5: Completed the traceability and backlog csv | Buntong Anupheap |
+| 2026-12-15 | 1.0 | Task 5: Completed the README | Ung Phearakleap |
+| 2026-12-15 | 1.0 | Task 5: Completed the README | Ung Phearakleap |
+
