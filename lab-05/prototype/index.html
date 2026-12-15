@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITC Club Hub · registration prototype</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #616e7c;
+      --line: #cbd2d9;
+      --brand: #1d4ed8;
+      --soft: #eef2ff;
+      --warn: #b42318;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: #e5e7eb;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 360px;
+      min-height: 640px;
+      padding: 1rem;
+      border: 1px solid #9aa5b1;
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+    }
+
+    .bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1rem;
+    }
+
+    .bar strong { font-size: 1.05rem; }
+    .bar a { color: var(--brand); font-size: 0.9rem; }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--brand);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    section { display: none; }
+    #events { display: block; }
+    body:has(section:target:not(#events)) #events { display: none; }
+    section:target { display: block; }
+
+    h1 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+    h2 { margin: 0.5rem 0 0.25rem; font-size: 1.05rem; }
+
+    p { margin: 0.35rem 0; line-height: 1.4; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .full { color: var(--warn); font-weight: 700; }
+
+    ul.events {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+    }
+
+    ul.events li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    ul.events a { color: var(--ink); text-decoration: none; font-weight: 600; }
+    ul.events .muted { display: block; margin-top: 0.2rem; }
+
+    .facts {
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: #f8fafc;
+    }
+
+    .facts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0; }
+    .facts span:first-child { color: var(--muted); }
+
+    .button,
+    button {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: var(--brand);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button.secondary,
+    button.secondary {
+      background: #fff;
+      color: var(--brand);
+      border: 1px solid var(--brand);
+    }
+
+    .button.danger,
+    button.danger { background: var(--warn); }
+
+    .ticket {
+      margin: 1rem 0;
+      padding: 1rem;
+      border: 2px dashed var(--brand);
+      border-radius: 0.5rem;
+      text-align: center;
+      font-family: ui-monospace, "SFMono-Regular", monospace;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+    }
+
+    .note {
+      margin-top: 1rem;
+      padding: 0.65rem;
+      border-left: 3px solid var(--brand);
+      background: var(--soft);
+      font-size: 0.9rem;
+    }
+
+    .actions { display: flex; flex-direction: column; gap: 0.5rem; }
+    .actions a, .actions button { margin-top: 0; }
+    a { color: var(--brand); }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <div class="bar">
+      <strong>ITC Club Hub</strong>
+      <a href="#my-registrations">My registrations</a>
+    </div>
+
+    <!-- 1. Event list -->
+    <section id="events">
+      <span class="tag">Prototype v1.1 · not a real application</span>
+      <h1>Upcoming events</h1>
+      <p class="muted">All approved clubs · Cambodia time (UTC+7)</p>
+      <ul class="events">
+        <li>
+          <a href="#event-e01">Arduino 101</a>
+          <span class="muted">ITC Robotics Club · Thu 15 Oct, 17:00 · Room F-201 · 3 places left</span>
+        </li>
+        <li>
+          <a href="#event-e02">Hackathon kickoff</a>
+          <span class="muted">ITC Computer Club · Fri 16 Oct, 09:00 · Room B-105 · <span class="full">FULL</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. Event detail -->
+    <section id="event-e01">
+      <a href="#events">← Back to events</a>
+      <h1>Arduino 101</h1>
+      <p class="muted">ITC Robotics Club</p>
+      <div class="facts">
+        <div><span>Date and time</span><span>Thu 15 Oct 2026, 17:00</span></div>
+        <div><span>Location</span><span>Room F-201</span></div>
+        <div><span>Capacity</span><span>30 · 27 registered</span></div>
+        <div><span>Places left</span><span>3</span></div>
+      </div>
+      <p>Build a blinking LED and a small traffic light with an Arduino Uno. No experience needed; kits are provided.</p>
+      <!-- v1.0 (tested in the session) had no deadline line. v1.1 adds it after CR-001 / finding F1. -->
+      <p class="note"><strong>Cancellation:</strong> you can cancel until 24 hours before the start, Wed 14 Oct 2026 at 17:00.</p>
+      <div class="actions">
+        <a class="button" href="#confirm-e01">Register</a>
+        <a class="button secondary" href="#events">Back to events</a>
+      </div>
+    </section>
+
+    <!-- 3. Confirmation -->
+    <section id="confirm-e01">
+      <span class="tag">Registration confirmed</span>
+      <h1>You have a seat</h1>
+      <p>Arduino 101 · Thu 15 Oct 2026, 17:00 · Room F-201</p>
+      <div class="ticket">ITC-7F3A-2210</div>
+      <p class="muted">Show this ticket ID at the door. We also sent it to your email.</p>
+      <p class="muted">You can cancel until Wed 14 Oct 2026 at 17:00.</p>
+      <div class="actions">
+        <a class="button" href="#my-registrations">View my registrations</a>
+        <a class="button secondary" href="#events">Back to events</a>
+      </div>
+    </section>
+
+    <!-- 4. My registrations -->
+    <section id="my-registrations">
+      <a href="#events">← Back to events</a>
+      <h1>My registrations</h1>
+      <ul class="events">
+        <li>
+          <strong>Arduino 101</strong>
+          <span class="muted">Thu 15 Oct, 17:00 · Confirmed · Ticket ITC-7F3A-2210</span>
+          <a href="#cancel-e01">Cancel registration</a>
+        </li>
+        <li>
+          <strong>Hackathon kickoff</strong>
+          <span class="muted">Fri 16 Oct, 09:00 · Waitlisted · Position 2</span>
+          <a href="#waitlist-e02">View waiting-list details</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Cancel confirmation -->
+    <section id="cancel-e01">
+      <a href="#my-registrations">← Back to my registrations</a>
+      <h1>Cancel this registration?</h1>
+      <p><strong>Arduino 101</strong> · Thu 15 Oct 2026, 17:00</p>
+      <p class="note">Cancellation is allowed until Wed 14 Oct 2026 at 17:00. After that the seat cannot be released.</p>
+      <p class="muted">If you cancel, your seat becomes available to a student on the waiting list.</p>
+      <div class="actions">
+        <a class="button danger" href="#cancelled-e01">Yes, cancel my registration</a>
+        <a class="button secondary" href="#my-registrations">Keep my registration</a>
+      </div>
+    </section>
+
+    <!-- 6. Cancelled state -->
+    <section id="cancelled-e01">
+      <span class="tag">Registration cancelled</span>
+      <h1>Your seat was released</h1>
+      <p>Arduino 101 is no longer in your registrations. A waiting-list student may receive the seat.</p>
+      <div class="actions">
+        <a class="button" href="#events">Back to events</a>
+        <a class="button secondary" href="#my-registrations">My registrations</a>
+      </div>
+    </section>
+
+    <!-- 7. Full event -->
+    <section id="event-e02">
+      <a href="#events">← Back to events</a>
+      <h1>Hackathon kickoff</h1>
+      <p class="muted">ITC Computer Club</p>
+      <div class="facts">
+        <div><span>Date and time</span><span>Fri 16 Oct 2026, 09:00</span></div>
+        <div><span>Location</span><span>Room B-105</span></div>
+        <div><span>Capacity</span><span>40 · 40 registered</span></div>
+        <div><span>Status</span><span class="full">FULL</span></div>
+      </div>
+      <p>Team matching, rules and the theme reveal for the 36-hour hackathon.</p>
+      <p class="note">All 40 places are taken. Join the waiting list and we will email you if a place opens.</p>
+      <div class="actions">
+        <a class="button" href="#waitlist-e02">Join the waiting list</a>
+        <a class="button secondary" href="#events">Back to events</a>
+      </div>
+    </section>
+
+    <!-- 8. Waiting list -->
+    <section id="waitlist-e02">
+      <span class="tag">Waiting list</span>
+      <h1>You are on the waiting list</h1>
+      <p><strong>Hackathon kickoff</strong> · Fri 16 Oct 2026, 09:00</p>
+      <div class="facts">
+        <div><span>Your position</span><span>2</span></div>
+        <div><span>Seat reserved?</span><span>No</span></div>
+      </div>
+      <p class="muted">We will email you if a place opens. You can leave the waiting list until 24 hours before the start.</p>
+      <div class="actions">
+        <a class="button" href="#my-registrations">My registrations</a>
+        <a class="button secondary" href="#events">Back to events</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Open the event list when the file is opened without a hash.
+    if (!location.hash) history.replaceState(null, "", "#events");
+  </script>
+</body>
+</html>

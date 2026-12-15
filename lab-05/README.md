@@ -128,5 +128,5 @@ FR-24/FR-28 gap with US-12 and US-15. The remaining gaps are:
 | 2026-12-12 | 1.0 | Task 4: Srs-review.md completed | Kouch Souyheng |
 | 2026-12-15 | 1.0 | Task 5: Completed the traceability and backlog csv | Buntong Anupheap |
 | 2026-12-15 | 1.0 | Task 5: Completed the README | Ung Phearakleap |
-| 2026-12-15 | 1.0 | Task 5: Completed the README | Ung Phearakleap |
+| 2026-12-15 | 1.0 | Task 5: Completed the Challenges | Ung Phearakleap |
 

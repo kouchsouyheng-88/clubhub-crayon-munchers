@@ -1,5 +1,7 @@
 # ITC Club Hub – User Stories
 
+Version 1.1 · 2026-12-15 · Team Crayon Munchers
+
 ## 1. User Stories
 
 ### US-01 – Submit a Club Application
@@ -216,8 +218,8 @@ Scenario: Already waiting
 **As a** Student, **I want** to browse published events from approved clubs **so that** I can decide which events to attend.
 
 - **Priority:** Must
-- **Source:** FR-01, UC-02
-- **Size:** 3
+- **Source:** FR-01, FR-29, UC-02
+- **Size:** 5
 
 **Scenario 1: Browse events from different clubs**
 
@@ -234,6 +236,14 @@ Given an approved club has one published event and one event draft
 When I list events
 Then I see the published event
 And the draft is absent from the list
+```
+
+**Scenario 3: Show the cancellation deadline**
+
+```gherkin
+Given a published future event starts on 2026-10-15 at 17:00
+When I view the event details
+Then I see that cancellation closes on 2026-10-14 at 17:00
 ```
 
 ### US-09 – Check In a Student by Ticket ID
@@ -468,14 +478,3 @@ The following three user stories are evaluated using the six INVEST criteria.
 | **E – Estimable** | The team can estimate the work required to review and update application statuses. |
 | **S – Small** | This story focuses only on approving or rejecting club applications. |
 | **T – Testable** | The team can test both approval and rejection of pending applications. |
-
-### 2.3 INVEST Check – US-03: Create an Event
-
-| INVEST Criteria | Explanation |
-|---|---|
-| **I – Independent** | This story can be developed separately from the event publishing feature. |
-| **N – Negotiable** | Event information fields can be discussed and adjusted with the Product Owner. |
-| **V – Valuable** | Club Leaders can create events for students to attend. |
-| **E – Estimable** | The team can estimate the work required to enter and validate event information. |
-| **S – Small** | This story focuses on creating and saving an event as a draft. |
-| **T – Testable** | The team can test event creation with valid and invalid information. |
